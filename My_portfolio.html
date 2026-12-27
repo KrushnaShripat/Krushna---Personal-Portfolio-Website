@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Krushna's student developer portfolio and programming projects.">
+    <title>Krushna | Portfolio</title>
+
+    <style>
+        :root {
+            --orange: #ff792e;
+            --bg: #08090c;
+            --panel: #12141a;
+            --muted: #a9adb8;
+            --line: #292d36;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: #f5f5f7;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        a { color: inherit; }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(8,9,12,.94);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 16px 7%;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        .logo span, .accent {
+            color: var(--orange);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 19px;
+        }
+
+        nav a, .top-social a {
+            text-decoration: none;
+            color: #e6e6e8;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        nav a:hover, .top-social a:hover {
+            color: var(--orange);
+        }
+
+        .top-social {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .top-social a {
+            border: 1px solid #414550;
+            border-radius: 20px;
+            padding: 5px 9px;
+        }
+
+        section {
+            padding: 76px 7%;
+            scroll-margin-top: 75px;
+        }
+
+        .home {
+            min-height: 570px;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 48px;
+            background:
+            radial-gradient(circle at 78% 45%, rgba(255,121,46,.10), transparent 35%);
+        }
+
+        .eyebrow {
+            color: var(--orange);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .home h1 {
+            font-size: clamp(42px, 6vw, 68px);
+            line-height: 1.08;
+            margin: 12px 0;
+        }
+
+        .home h2 {
+            font-size: clamp(20px, 3vw, 29px);
+            margin-bottom: 16px;
+        }
+
+        .home p, .about p, .section-intro {
+            color: var(--muted);
+            max-width: 620px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 26px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--orange);
+            color: #111;
+            padding: 11px 19px;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 1px solid var(--orange);
+        }
+
+        .hero-photo {
+            width: 100%;
+            max-width: 490px;
+            justify-self: end;
+        }
+
+        .hero-photo img {
+            display: block;
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+            object-position: 34% center;
+            border-radius: 14px;
+            border: 1px solid #45404a;
+            box-shadow: 18px 18px 0 rgba(255,121,46,.12);
+        }
+
+        .social-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .social-row a {
+            text-decoration: none;
+            border: 1px solid #414550;
+            padding: 7px 12px;
+            border-radius: 5px;
+            font-size: 13px;
+            color: #ddd;
+        }
+
+        .social-row a:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+
+        .dark-panel {
+            background: var(--panel);
+        }
+
+        .heading {
+            font-size: 31px;
+            line-height: 1.2;
+            border-left: 4px solid var(--orange);
+            padding-left: 13px;
+            margin-bottom: 30px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 42px;
+            align-items: center;
+        }
+
+        .about h3 {
+            color: var(--orange);
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .about p + p {
+            margin-top: 12px;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .skill .symbol {
+            color: var(--orange);
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .skill h3 {
+            margin-top: 8px;
+            font-size: 20px;
+        }
+
+        .skill p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .project {
+            background: #0d0f14;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 23px;
+            transition: .2s;
+        }
+
+        .project:hover {
+            border-color: var(--orange);
+            transform: translateY(-4px);
+        }
+
+        .project-number {
+            color: var(--orange);
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .project h3 {
+            margin: 9px 0;
+            font-size: 21px;
+        }
+
+        .project p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .tag {
+            display: inline-block;
+            margin: 14px 6px 0 0;
+            padding: 4px 9px;
+            border-radius: 20px;
+            background: #20232b;
+            color: #ddd;
+            font-size: 11px;
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 17px;
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .connect {
+            text-align: center;
+        }
+
+        .connect .heading {
+            display: inline-block;
+            text-align: left;
+        }
+
+        .connect .section-intro {
+            margin: 0 auto 25px;
+        }
+
+        .connect-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .connect-links a {
+            text-decoration: none;
+            padding: 11px 18px;
+            border: 1px solid #454955;
+            border-radius: 6px;
+            transition: .2s;
+        }
+
+        .connect-links a:hover {
+            background: var(--orange);
+            border-color: var(--orange);
+            color: #111;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--orange);
+        }
+
+        @media (max-width: 850px) {
+            header {
+                flex-direction: column;
+            }
+
+            .home {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 55px;
+            }
+
+            .home p {
+                margin: auto;
+            }
+
+            .actions, .social-row {
+                justify-content: center;
+            }
+
+            .hero-photo {
+                justify-self: center;
+                max-width: 520px;
+            }
+
+            .hero-photo img {
+                height: 380px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            section {
+                padding: 55px 6%;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .top-social {
+                gap: 7px;
+                justify-content: center;
+            }
+
+            .top-social a {
+                font-size: 11px;
+                padding: 4px 7px;
+            }
+
+            .skill-grid, .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-photo img {
+                height: 310px;
+            }
+
+            .heading {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="#home">Port<span>Folio.</span></a>
+
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#connect">Connect</a>
+    </nav>
+
+    <div class="top-social">
+        <a href="https://www.instagram.com/xelfon_krushna?hvrq=emdwczltNnI0cGZj" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://github.com/KrushnaShripat" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://x.com/Krushna_shripat" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://www.facebook.com/share/19tCqrgmNr/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="mailto:krishnashripat01@gmail.com?subject=Contact%20From%20Portfolio">Email Me ↗</a>
+    </div>
+</header>
+
+<main>
+
+    <!-- HOME SECTION -->
+    <section class="home" id="home">
+
+        <div>
+            <div class="eyebrow">Student • Beginner Developer</div>
+
+            <h1>
+                Hello,<br>
+                I am <span class="accent">Krushna</span>
+            </h1>
+
+            <h2>
+                Learning to build <span class="accent">with code.</span>
+            </h2>
+
+            <p>
+                I'm a student interested in programming and technology.
+                I'm learning HTML, C and Python, and building small
+                projects to improve my skills one step at a time.
+            </p>
+
+            <div class="actions">
+                <a class="btn" href="#projects">Explore My Projects</a>
+
+                <a class="btn btn-outline"
+                   href="https://github.com/KrushnaShripat"
+                   target="_blank">
+                    Visit GitHub
+                </a>
+            </div>
+
+            <div class="social-row">
+                <a href="https://www.instagram.com/xelfon_krushna?hvrq=emdwczltNnI0cGZj" target="_blank">Instagram</a>
+                <a href="https://github.com/KrushnaShripat" target="_blank">GitHub</a>
+                <a href="https://x.com/Krushna_shripat" target="_blank">X</a>
+                <a href="https://www.facebook.com/share/19tCqrgmNr/" target="_blank">Facebook</a>
+            </div>
+        </div>
+
+        <div class="hero-photo">
+            <img src="https://i.ibb.co/9H5c8cbM/profile.png"
+                 alt="Krushna profile photo">
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION: PHOTO REMOVED -->
+    <section class="about dark-panel" id="about">
+
+        <h2 class="heading">About Me</h2>
+
+        <div class="about-grid">
+
+            <div>
+                <h3>Who Am I?</h3>
+
+                <p>
+                    Hello! I'm Krushna, a student and beginner programmer
+                    who enjoys learning how technology works and
+                    creating things with code.
+                </p>
+
+                <p>
+                    I'm currently practising HTML, C programming and Python.
+                    I have started building small games and web pages
+                    as I develop my programming skills.
+                </p>
+
+                <p>
+                    My goal is to keep learning, build useful projects
+                    and grow as a developer.
+                </p>
+
+                <div class="actions">
+                    <a class="btn" href="#skills">See My Skills</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+
+        <h2 class="heading">My Skills</h2>
+
+        <div class="skill-grid">
+
+            <article class="skill">
+                <div class="symbol">HTML</div>
+                <h3>HTML</h3>
+                <p>Building the structure of web pages.</p>
+            </article>
+
+            <article class="skill">
+                <div class="symbol">C</div>
+                <h3>C Programming</h3>
+                <p>Practising logic, conditions, loops and functions.</p>
+            </article>
+
+            <article class="skill">
+                <div class="symbol">Py</div>
+                <h3>Python</h3>
+                <p>Learning programming fundamentals with Python.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="dark-panel" id="projects">
+
+        <h2 class="heading">My Projects</h2>
+
+        <p class="section-intro" style="margin-bottom:25px;">
+            A few projects I've built while learning programming.
+        </p>
+
+        <div class="project-grid">
+
+            <article class="project">
+                <div class="project-number">PROJECT 01</div>
+                <h3>Die Battle Game</h3>
+                <p>
+                    A five-round dice game where two players and the
+                    computer roll, earn points and compete for the
+                    highest score.
+                </p>
+                <span class="tag">C</span>
+                <span class="tag">Random numbers</span>
+                <span class="tag">Loops</span>
+                <a class="project-link" href="https://github.com/KrushnaShripat" target="_blank">Find my code on GitHub ↗</a>
+            </article>
+
+            <article class="project">
+                <div class="project-number">PROJECT 02</div>
+                <h3>Number Guessing Game</h3>
+                <p>
+                    A console game that generates a number from 1 to 100
+                    and guides the player with higher or lower hints.
+                </p>
+                <span class="tag">C</span>
+                <span class="tag">Random numbers</span>
+                <span class="tag">Do-while loop</span>
+                <a class="project-link" href="https://github.com/KrushnaShripat" target="_blank">Find my code on GitHub ↗</a>
+            </article>
+
+            <article class="project">
+                <div class="project-number">PROJECT 03</div>
+                <h3>Snake Water Gun Game</h3>
+                <p>
+                    A console version of the classic Snake, Water and
+                    Gun game, played against a computer choice.
+                </p>
+                <span class="tag">C</span>
+                <span class="tag">Conditions</span>
+                <span class="tag">Random numbers</span>
+                <a class="project-link" href="https://github.com/KrushnaShripat" target="_blank">Find my code on GitHub ↗</a>
+            </article>
+
+            <article class="project">
+                <div class="project-number">PROJECT 04</div>
+                <h3>Mini Race Game</h3>
+                <p>
+                    A simple racing game where two players and the
+                    computer move forward until someone reaches
+                    the finish line.
+                </p>
+                <span class="tag">C</span>
+                <span class="tag">While loop</span>
+                <span class="tag">Game logic</span>
+                <a class="project-link" href="https://github.com/KrushnaShripat" target="_blank">Find my code on GitHub ↗</a>
+            </article>
+
+            <article class="project">
+                <div class="project-number">PROJECT 05</div>
+                <h3>Zomato Front-page Clone</h3>
+                <p>
+                    A beginner-friendly food website inspired by Zomato,
+                    made while practising HTML and CSS layouts and links.
+                </p>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">Web design</span>
+                <a class="project-link" href="https://github.com/KrushnaShripat" target="_blank">Find my code on GitHub ↗</a>
+            </article>
+
+            <article class="project">
+                <div class="project-number">PROJECT 06</div>
+                <h3>HTML Practice Pages</h3>
+                <p>
+                    Practice pages using headings, images, links,
+                    video embeds and other basic HTML elements.
+                </p>
+                <span class="tag">HTML</span>
+                <span class="tag">Elements</span>
+                <span class="tag">Practice</span>
+                <a class="project-link" href="https://github.com/KrushnaShripat" target="_blank">Find my code on GitHub ↗</a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- CONNECT SECTION -->
+    <section class="connect" id="connect">
+
+        <h2 class="heading">Connect With Me</h2>
+
+        <p class="section-intro">
+            Follow my learning journey and explore my work.
+        </p>
+
+        <div class="connect-links">
+
+            <a href="https://www.instagram.com/xelfon_krushna?hvrq=emdwczltNnI0cGZj" target="_blank">Instagram ↗</a>
+
+            <a href="https://github.com/KrushnaShripat" target="_blank">GitHub ↗</a>
+
+            <a href="https://x.com/Krushna_shripat" target="_blank">X ↗</a>
+
+            <a href="https://www.facebook.com/share/19tCqrgmNr/" target="_blank">Facebook ↗</a>
+
+            <a href="mailto:krishnashripat01@gmail.com?subject=Contact%20From%20Portfolio">Email Me ↗</a>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Made by <span>Krushna</span> • Keep learning, keep building.
+</footer>
+
+</body>
+</html>
